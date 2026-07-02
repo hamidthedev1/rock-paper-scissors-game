@@ -8,3 +8,13 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+
+function getHumanChoice(input) {
+if(input === "rock" || input === "paper" || input === "scissors") {
+    return input;   
+} else {
+    return "Invalid choice. Please choose rock, paper, or scissors.";
+    }
+}
+
+let userInput = prompt("Enter your choice (rock, paper, or scissors):");
