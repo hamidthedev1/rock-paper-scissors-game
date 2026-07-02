@@ -1,6 +1,6 @@
+//computer choice function that generates a random number and returns rock, paper, or scissors based on the number chosen by the computer
 function getComputerChoice() {
     let randomNumber = Math.random();
-    console.log(randomNumber);
     if(randomNumber <= 1/3) {
         return "rock";
     } else if(randomNumber <= 2/3) {
@@ -10,6 +10,7 @@ function getComputerChoice() {
     }
 }
 
+// human choice function that prompts the user for input and returns the choice in lowercase
 function getHumanChoice() {
     let userInput = prompt("Enter your choice (rock, paper, or scissors):")
 
@@ -54,11 +55,11 @@ if (humanSelection === computerSelection) {
 console.log(`Score -> You: ${humanScore}, Computer: ${computerScore}\n ------ `);
 
 }
-playRound();
-playRound();
-playRound();
-playRound();
-playRound();
+// Loop to play 5 rounds of the game
+for(let i = 0; i < 5; i++) {
+    playRound();
+}
+
 // 5. Declare final winner inside playGame where scores are accessible
 if (humanScore > computerScore) {
     console.log("Congratulations! You are the overall winner!");
