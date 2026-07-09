@@ -1,4 +1,9 @@
-//computer choice function that generates a random number and returns rock, paper, or scissors based on the number chosen by the computer
+
+ //score variables
+    let humanScore = 0;
+    let computerScore = 0;
+
+//computer choice 
 function getComputerChoice() {
     let randomNumber = Math.random();
     if(randomNumber <= 1/3) {
@@ -10,66 +15,101 @@ function getComputerChoice() {
     }
 }
 
-// human choice function that prompts the user for input and returns the choice in lowercase
-function getHumanChoice() {
-    let userInput = prompt("Enter your choice (rock, paper, or scissors):")
 
-      if (!userInput) return "invalid"; 
+ 
 
-    let choice = userInput.toLowerCase();
-   if(choice === "rock" || choice === "paper" || choice === "scissors") {
-    return choice;   
-   } else {
-    alert("Invalid choice! Spells count as a loss.");
-        return "invalid";
-    }
-}
-
-
-function playGame() {
-    //score variables
-    let humanScore = 0;
-    let computerScore = 0;
-
-function playRound() {
-    // CRITICAL HINT: We call the choice functions INSIDE the round 
-    // to get fresh inputs every single time playRound() is called.
-
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-console.log(`You chose: ${humanSelection} | Computer chose: ${computerSelection}`);
+function playRound(humanSelection, computerSelection) {
 
 if (humanSelection === computerSelection) {
-    console.log("It's a tie!");
+   return "It's a tie!";
+
 } else if ((humanSelection === "rock" && computerSelection === "scissors") ||
            (humanSelection === "paper" && computerSelection === "rock") ||
            (humanSelection === "scissors" && computerSelection === "paper")) {
-    console.log(`You win! ${humanSelection} beats ${computerSelection}.`);
-    humanScore++;
+               humanScore++;
+  return `You win! ${humanSelection} beats ${computerSelection}.`;
     
 } else {
-    console.log(`You lose! ${computerSelection} beats ${humanSelection}.`);
     computerScore++;
+    return `You lose! ${computerSelection} beats ${humanSelection}.`;
     
 }
-console.log(`Score -> You: ${humanScore}, Computer: ${computerScore}\n ------ `);
-
-}
-// Loop to play 5 rounds of the game
-for(let i = 0; i < 5; i++) {
-    playRound();
-}
-
-// 5. Declare final winner inside playGame where scores are accessible
-if (humanScore > computerScore) {
-    console.log("Congratulations! You are the overall winner!");
-} else if (computerScore > humanScore) {
-    console.log("Sorry, the computer is the overall winner.");
-} else {
-    console.log("The game is a tie!");
-}
 
 }
 
-//Execute the game
-playGame();
+//check winner
+function checkWinner(){
+
+    if(humanScore ===5){
+        return `🎉 Congratulation! You won!`;
+       
+    }
+    
+    if(computerScore === 5){
+        return `💻 Computer wins!`
+    }else  {
+        return "";
+    }
+}
+    //disable buttons when game over
+function disableButtons() {
+    humanChoiceButtons.forEach((button) => {
+        button.disabled = true;
+    });
+}
+
+// enable buttons to play again
+function enableButtons() {
+    humanChoiceButtons.forEach((button) => {
+        button.disabled = false;
+    });
+}
+
+// selecting html elements
+const humanChoiceButtons = document.querySelectorAll('.human-choice-button');
+const humanChoiceText = document.querySelector('.human-choice-text');
+const computerChoiceText = document.querySelector('.computer-choice-text')
+const humanScoreElement = document.querySelector('.human-score')
+const computerScoreElement = document.querySelector('.computer-score')
+const resultText = document.querySelector('.result');
+const overAllResultText = document.querySelector('.overall-result')
+const resetButton = document.querySelector('.reset-game')
+
+//add event listener 
+humanChoiceButtons.forEach((btn) => {
+ btn.addEventListener('click', ()=>{
+    // e.preventDefault();  because buttons aren't inside a form. 
+    const humanSelection = btn.textContent.toLowerCase();
+    const computerSelection = getComputerChoice();
+    const message  = playRound(humanSelection, computerSelection);
+    humanChoiceText.textContent = humanSelection;
+    computerChoiceText.textContent = computerSelection;
+    humanScoreElement.textContent = humanScore;
+    computerScoreElement.textContent = computerScore;
+    resultText.textContent = message;
+    const overAllMessage = checkWinner();
+    overAllResultText.textContent = overAllMessage;
+ 
+if (humanScore === 5 || computerScore === 5) {
+    disableButtons();
+} 
+
+ })
+})
+
+function resetGame(){
+    humanScore = 0;
+    computerScore = 0;
+  humanScoreElement.textContent = 0;
+  computerScoreElement.textContent = 0;
+  humanChoiceText.textContent = '';
+  computerChoiceText.textContent= '';
+  overAllResultText.textContent = '';
+  resultText.textContent = '';
+ enableButtons();
+
+}
+
+resetButton.addEventListener('click', resetGame)
+
+
