@@ -8,14 +8,22 @@
 <body>
     <h1>Rock Paper Scissors Game</h1>
      <div class="player-choices">
-        <button class="human-choice">Rock</button>
-        <button class="human-choice">Paper</button>
-        <button class="human-choice">Scissors<button>
+      <h2>Choose:</h2>
+        <button class="human-choice-button">Rock</button>
+        <button class="human-choice-button">Paper</button>
+        <button class="human-choice-button">Scissors</button>
+    
+          <p>Human choice : <span class="human-choice-text"></span></p>
+          <p>Computer choice : <span class="computer-choice-text"></span></p>
      </div>
-     <p class="play-round">play round:</p>
-      <div class="score">
-        Score:
-      </div>
-     <!-- <script src="script.js"></script> -->
+     
+
+      <p class="score">
+        Score: human: <span class="human-score">0</span> | Computer: <span class="computer-score">0</span>
+      </p>
+      <p class="result"></p>
+      <p class="overall-result"></p>
+      <button class="reset-game">Play Again</button>
+     <script src="script.js"></script>
 </body>
 </html>
